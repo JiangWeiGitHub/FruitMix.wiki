@@ -1,5 +1,7 @@
-### RESTFUL API For Files
+### Files
+
 ***
+
 + Get all files informations<p>
   - Format<p>
   `GET /files`<p>
@@ -58,10 +60,70 @@
   …
   …
   ```
+
 + Get one file (or one folder) informations<p>
+  - Format<p>
+  `GET /files/<uuid>`<p>
+  `PS: <uuid> is a designated file's uuid`<p>
+  - Example request<p>
+  `GET 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
+  - Example response<p>
+  ```
+{
+    "detail": "",
+    "path": "/mnt/11.txt",
+    "attribute": {
+      "changetime": "2016-05-11T09:26:44.907Z",
+      "modifytime": "2016-05-11T09:26:44.687Z",
+      "createtime": "2015-4-21",
+      "size": 7,
+      "name": "11.txt"
+    },
+    "permission": {
+      "readlist": [
+        " "
+      ],
+      "writelist": [
+        " "
+      ],
+      "owner": [
+        "c31a2e99-987d-4f65-9559-22e22ff603da"
+      ]
+    },
+    "children": [],
+    "parent": "b0e6e543-aadb-4d2d-bb28-da4027d0dba4",
+    "type": "file",
+    "uuid": "ba6823f5-9e8c-47e9-abfd-84cb5d4253ab",
+    "hash": "2036c9e424d5a1e69bd8be432fc9bfb7d9795488655b1206af5a788a0fc4a4f4"
+  }
+  ```
+
 + Download one file<p>
+  - Format<p>
+  `GET /files/<uuid>?type=media`<p>
+  `PS:`<p>
+  `a. <uuid> is a designated file's uuid to point out the file which to be downloaded`<p>
+  `b. folder download is invalid`<p>
+  - Example request<p>
+  `GET 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab?type=media`<p>
+
 + Upload one file (or one folder)<p>
+  - Format<p>
+  `POST /files/<uuid>`<p>
+  `PS:`<p>
+  `a. <uuid> is a designated folder's uuid to point out which folder to save the file`<p>
+  `b. body section has to include file contents`<p>
+  - Example request<p>
+  `POST 192.168.5.132/files/854237a4-3582-48c1-8420-4536fa4263c7`<p>
+
 + Copy one file (or one folder) to another place<p>
+  - Format<p>
+  `POST /files/<uuid>`<p>
+  `PS:`<p>
+  `a. <uuid> is a designated file's uuid to point out which file to be copied`<p>
+  `b. body section has to include 'type=copy' & 'target=<source_uuid>' fields (<source_uuid> is a designated folder's uuid to point out which folder to save the file which be copied)`<p>
+  - Example request<p>
+  `POST 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 + Rename one file (or one folder)<p>
 + Move one file (or one folder) to another place<p>
 + Delete one file (or one folder)<p>
