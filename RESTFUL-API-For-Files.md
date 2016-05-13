@@ -2,7 +2,7 @@
 
 ***
 
-+ Get all files informations<p>
++ **Get all files informations**<p>
   - Format<p>
   `GET /files`<p>
   - Example request<p>
@@ -61,7 +61,7 @@
   …
   ```
 
-+ Get one file (or one folder) informations<p>
++ **Get one file (or one folder) informations**<p>
   - Format<p>
   `GET /files/<uuid>`<p>
   `PS: <uuid> is a designated file's uuid`<p>
@@ -98,7 +98,7 @@
   }
   ```
 
-+ Download one file<p>
++ **Download one file**<p>
   - Format<p>
   `GET /files/<uuid>?type=media`<p>
   `PS:`<p>
@@ -107,7 +107,7 @@
   - Example request<p>
   `GET 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab?type=media`<p>
 
-+ Upload one file (or one folder)<p>
++ **Upload one file (or one folder)**<p>
   - Format<p>
   `POST /files/<uuid>`<p>
   `PS:`<p>
@@ -116,7 +116,7 @@
   - Example request<p>
   `POST 192.168.5.132/files/854237a4-3582-48c1-8420-4536fa4263c7`<p>
 
-+ Copy one file (or one folder) to another place<p>
++ **Copy one file (or one folder) to another place**<p>
   - Format<p>
   `POST /files/<uuid>`<p>
   `PS:`<p>
@@ -125,7 +125,7 @@
   - Example request<p>
   `POST 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
-+ Rename one file (or one folder)<p>
++ **Rename one file (or one folder)**<p>
   - Format<p>
   `PATCH /files/<uuid>`<p>
   `PS:`<p>
@@ -134,7 +134,7 @@
   - Example request<p>
   `PATCH 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
-+ Move one file (or one folder) to another place<p>
++ **Move one file (or one folder) to another place**<p>
   - Format<p>
   `PATCH /files/<uuid>`<p>
   `PS:`<p>
@@ -143,7 +143,7 @@
   - Example request<p>
   `PATCH 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
-+ Delete one file (or one folder)<p>
++ **Delete one file (or one folder)**<p>
   - Format<p>
   `DELETE /files/<uuid>`<p>
   `PS: <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be deleted`<p>
