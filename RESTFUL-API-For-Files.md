@@ -5,6 +5,7 @@
 + **Get all files informations**<p>
   - Format<p>
   `GET /files`<p>
+  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `GET 192.168.5.132/files`<p>
   - Example response<p>
@@ -64,7 +65,9 @@
 + **Get one file (or one folder) informations**<p>
   - Format<p>
   `GET /files/<uuid>`<p>
-  `PS: <uuid> is a designated file's uuid`<p>
+  `PS:`
+  `a. <uuid> is a designated file's uuid`<p>
+  `b. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `GET 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
   - Example response<p>
@@ -104,6 +107,7 @@
   `PS:`<p>
   `a. <uuid> is a designated file's uuid to point out the file which to be downloaded`<p>
   `b. folder download is invalid`<p>
+  `c. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `GET 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab?type=media`<p>
 
@@ -113,6 +117,7 @@
   `PS:`<p>
   `a. <uuid> is a designated folder's uuid to point out which folder to save the file`<p>
   `b. body section has to include file contents`<p>
+  `c. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `POST 192.168.5.132/files/854237a4-3582-48c1-8420-4536fa4263c7`<p>
 
@@ -122,6 +127,7 @@
   `PS:`<p>
   `a. <uuid> is a designated file's uuid to point out which file to be copied`<p>
   `b. body section has to include 'type=copy' & 'target=<source_uuid>' fields (<source_uuid> is a designated folder's uuid to point out which folder to save the file which be copied)`<p>
+  `c. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `POST 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
@@ -131,6 +137,7 @@
   `PS:`<p>
   `a. <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be renamed`<p>
   `b. body section has to include 'filename=<new_name>' fields (<new_name> is the new name for this file or folder)`<p>
+  `c. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `PATCH 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
@@ -140,12 +147,15 @@
   `PS:`<p>
   `a. <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be moved`<p>
   `b. body section has to include 'target=<source_uuid>' fields (<source_uuid> is a designated folder's uuid to point out which folder to save the file which be moved)`<p>
+  `c. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `PATCH 192.168.5.132/files/ba6823f5-9e8c-47e9-abfd-84cb5d4253ab`<p>
 
 + **Delete one file (or one folder)**<p>
   - Format<p>
   `DELETE /files/<uuid>`<p>
-  `PS: <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be deleted`<p>
+  `PS:`
+  `a. <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be deleted`<p>
+  `b. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
   `DELETE 192.168.5.132/files/854237a4-3582-48c1-8420-4536fa4263c7`<p>
