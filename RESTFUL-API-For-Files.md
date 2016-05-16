@@ -65,7 +65,7 @@
 + **Get one file (or one folder) informations**<p>
   - Format<p>
   `GET /files/<uuid>`<p>
-  `PS:`
+  `PS:`<p>
   `a. <uuid> is a designated file's uuid`<p>
   `b. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
@@ -154,7 +154,7 @@
 + **Delete one file (or one folder)**<p>
   - Format<p>
   `DELETE /files/<uuid>`<p>
-  `PS:`
+  `PS:`<p>
   `a. <uuid> is a designated file(or folder)'s uuid to point out which file (or folder) to be deleted`<p>
   `b. headers section has to include 'Authorization=JWT <token number>'`<p>
   - Example request<p>
