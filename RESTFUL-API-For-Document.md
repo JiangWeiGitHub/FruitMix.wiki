@@ -12,18 +12,17 @@
   ```
   [
     {
-      "uuid": "15f92ecb-10a5-4f4d-9b5c-f30e8a3d9ffd",
-      "lhash": "fe331ee553ace21cdb859bbefd04c5011537b27b68f123a3b989e767117d21f1"
+      "uuid": "bfdb73ab-c5f5-4d0b-8d45-4866b01c6389",
+      "lhash": "fbce732f74d83b3d26ea403b2fbcb2b83d77094bfa30708d4b02f2f29f88fa5b"
     },
     {
-      "uuid": "e44c0d6b-03a8-4e53-b043-ed707bf47779",
-      "lhash": "6fe7885ad40fcf6448722a716e2b4c4197fa8220a441072270b86fae1acc9d79"
+      "uuid": "c50fc7ac-9ba6-4c95-b02c-7abcd703bfb7",
+      "lhash": "3b36528c6eec5a881e24add2fddca73554b39af56e49d06c2ebcd5f8ffc66b16"
     },
     {
-      "uuid": "f0804196-a33c-4760-bead-68bcaefb6494",
-      "lhash": "3c6debda02ed83b098e4fc974fc46ad4c7764b4b5b7f335b0ed22a0eb25a0fdf"
+    "uuid": "02ce9b35-4cea-4cf5-b0d7-7e7ce2c73add",
+    "lhash": "c421bc3bd83bbe28dd6cd546ad44daf56a5e7fb78b364361a9796206c3f495ed"
     },
-    {
   …
   …
   …
@@ -40,32 +39,36 @@
   - Example response<p>
   ```
   {
-    "hash": "fcf62ad09f7b97e75580f48285283d060d3135abfb5f0cb1e907bc0ecbf08f6e",
+    "hash": "f0df1aac2d9554884ba5ab7b83b4965d867a1fb3e56b500e7ba842d84ff4c8c9",
     "data": {
-      "lastmodifytime": 1463380922296,
-      "createtime": 1463380922296,
+      "lastmodifytime": 1463392959855,
+      "createtime": 1463392959855,
       "owner": "c31a2e99-987d-4f65-9559-22e22ff603da",
+      "version": "0.1.G513b",
+      "permission": "public",
+      "doctype": "album",
       "content": {
+        "title": "0000",
+        "desc": "00000000000",
         "items": [
           {
-            "uuid": "ff55de301c969ea437e8a3190a776a6f1afb8233482b89357c77c539082da36e",
+            "uuid": "4026661934DC81253A9C2268A182DE937B28A4121493F7E692131FDB71112A56",
             "type": "media"
           },
           {
-            "uuid": "c8c46f623a1f066d16728eb4332871ce5b85e386a899a7be8304fac192c846e6",
+            "uuid": "132E32B394FDBB56B9FE1DD7D79BBD7F63E0E27FC7484F0BF473F9E02AE1110B",
             "type": "media"
           },
           {
-            "uuid": "9f78a2a69d6f8a6f2939b519d35730f268071006790407d62e9bf4044e1b714c",
+            "uuid": "a3e16fedcc118c507c5c457cdd2addda25fba3083ec36cb94d64b30d7b593b79",
+            "type": "media"
+          },
+          {
+            "uuid": "DE54FEE9832FE61A55780AAED3CE056C67547CBE927967C22AD445272B32904A",
             "type": "media"
           }
-        ],
-        "desc": "hello",
-        "title": "world"
-      },
-      "doctype": "album",
-      "permission": "",
-      "version": "0.1.G513b"
+        ]
+      }
     }
   }
   ```
