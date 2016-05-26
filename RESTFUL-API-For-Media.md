@@ -67,7 +67,7 @@
   `PS:`<p>
   `a. headers section has to include 'Authorization=JWT <token number>'`<p>
   `b. <hash> is a designated media's hash number`<p>
-  `C. body section has to include 'text=<your_comments>' & 'shareid=<share_id>' fields (<your_comments> is the contents of your comments,<share_id> is the shareid which created from server)`<p>
+  `C. body section has to include 'text=<your_comments>' & 'shareid=<share_id>' fields (<your_comments> is the contents of your comments,<share_id> is the shareid which created from server, you can get it from 'media share api')`<p>
   - Request Example<p>
   `POST 192.168.5.132/media/05aefc9502534cac696a25e5020ae40abbc2a2bc918a9902a60673849a0857b4?type=comments`<p>
   - Response Example<p>
