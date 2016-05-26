@@ -54,13 +54,13 @@
   `POST /mediashare`<p>
   `PS:`<p>
   `a. headers section has to include 'Authorization=JWT <token number>'`<p>
-  `b. body section has to include three fields just like: 'maintainers=<user1_uuid,user2_uuid,...>' & 'viewers=<user1_uuid,user2_uuid,...>' & 'contents=[{"type":<type>,"digest":<digest>},...]' (<user_uuid> in 'maintainers' field is a uuid set in which people can see & delete this share; <user_uuid> in 'viewers' field is a uuid set in which people only can see this share; <type> in 'contents' field is a string which pointed this share's type, just like 'media'; <digest> in 'contents' field is the file's digest number, you can get it from 'media api')`<p>
+  `b. body section has to include three fields just like: 'maintainers=<user1_uuid,user2_uuid,...>' & 'viewers=<user1_uuid,user2_uuid,...>' & 'contents=[{"type":<type>,"digest":<digest>},...]' & 'album=<true/false>' (<user_uuid> in 'maintainers' field is a uuid set in which people can see & delete this share; <user_uuid> in 'viewers' field is a uuid set in which people only can see this share; <type> in 'contents' field is a string which pointed this share's type, just like 'media'; <digest> in 'contents' field is the file's digest number, you can get it from 'media api')`<p>
   - Request Example<p>
   `POST 192.168.5.132/mediashare`<p>
   - Response Example<p>
   ```
   {
-    "uuid": "64653de9-9a01-48a3-b345-f366c3cac54b",
+    "uuid": "7f099a82-471e-4147-a75f-ba39031f6430",
     "latest": {
       "docversion": "1.0",
       "creator": "c31a2e99-987d-4f65-9559-22e22ff603da",
@@ -71,7 +71,7 @@
         "aaaaa",
         "bbbbb"
       ],
-      "album": "[\"false\"]",
+      "album": "false",
       "sticky": false,
       "archived": false,
       "tags": [],
@@ -79,17 +79,18 @@
         {
           "type": "media",
           "digest": "wowowo",
-          "ctime": 1464174343766,
+          "ctime": 1464247104413,
           "creator": "c31a2e99-987d-4f65-9559-22e22ff603da"
         },
         {
           "type": "media",
           "digest": "wiwiwi",
-          "ctime": 1464174343766,
+          "ctime": 1464247104413,
           "creator": "c31a2e99-987d-4f65-9559-22e22ff603da"
         }
       ],
-      "mtime": 1464174343766
+      "mtime": 1464247104413
     }
-  }    
+  } 
+  ```   
   
