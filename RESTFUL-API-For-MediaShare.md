@@ -117,10 +117,12 @@
 
 + **Get all media share after given utc time**<p>
   - Format<p>
-  `GET /mediashare?format=key`<p>
-  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
+  `GET /mediashare?after=<utc_time>`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  `b. <utc_time> is all milliseconds since 1970-01-01 00:00:00 UTC'`<p>
   - Request Example<p>
-  `GET 192.168.5.132/mediashare?format=key&after=1464341445000`<p>
+  `GET 192.168.5.132/mediashare?after=1464341445000`<p>
   - Response Example<p>
   ```
   [
@@ -162,8 +164,10 @@
 
 + **Get uuid & internal id of all media share after given utc time**<p>
   - Format<p>
-  `GET /mediashare?format=key&after=<utc time>`<p>
-  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
+  `GET /mediashare?format=key&after=<utc_time>`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  `b. <utc_time> is all milliseconds since 1970-01-01 00:00:00 UTC'`<p>
   - Request Example<p>
   `GET 192.168.5.132/mediashare?format=key&after=1464341445000`<p>
   - Response Example<p>
