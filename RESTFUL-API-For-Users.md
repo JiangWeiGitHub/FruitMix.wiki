@@ -64,3 +64,11 @@
   - Request Example<p>
   `DELETE 192.168.5.132/users`<p>
 
++ **Rename one user**<p>
+  - Format<p>
+  `PATCH /users`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  `b. body section has to include two fields just like: 'uuid=<user_uuid>' & 'username=<new_user_name>'`<p>
+  - Request Example<p>
+  `PATCH 192.168.5.132/users`<p>
