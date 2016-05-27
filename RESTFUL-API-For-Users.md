@@ -54,3 +54,14 @@
     "_id": "5747ba7ca1626e8c344c3e0c"
   } 
   ```
+
++ **delete a user**<p>
+  - Format<p>
+  `DELETE /users`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  `b. body section has to include a field named 'uuid' which pointed to the user whom will be deleted, just like: 'uuid=<user_uuid>'`<p>
+  - Request Example<p>
+  `DELETE 192.168.5.132/users`<p>
+  - Response Example<p>
+  ``
