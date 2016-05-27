@@ -183,3 +183,59 @@
     },
     ...
   ```
+
++ **Get one single media share informations**<p>
+  - Format<p>
+  `GET /mediashare/<uuid>`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  - Request Example<p>
+  `GET 192.168.5.132/mediashare/c80cacf9-449b-42c8-8d7a-13b408266e3f`<p>
+  - Response Example<p>
+  ```
+  {
+    "uuid": "c80cacf9-449b-42c8-8d7a-13b408266e3f",
+    "docversion": "1.0",
+    "creator": "c31a2e99-987d-4f65-9559-22e22ff603da",
+    "viewers": [
+      "b",
+      "c"
+    ],
+    "sticky": false,
+    "archived": false,
+    "tags": [],
+    "contents": [
+      {
+        "creator": "c31a2e99-987d-4f65-9559-22e22ff603da",
+        "ctime": 1464086084272,
+        "digest": "aaaaa",
+        "type": "media"
+      },
+      {
+        "creator": "c31a2e99-987d-4f65-9559-22e22ff603da",
+        "ctime": 1464086084272,
+        "digest": "bbbbba",
+        "type": "media"
+      }
+    ],
+    "mtime": 1464086084272
+  }
+  ```
+
++ **Get all media share which belong to only one creator**<p>
+  - Format<p>
+  `GET /mediashare/<creator_uuid>`<p>
+  `PS:`<p>
+  `a. headers section has to include 'Authorization=JWT <token number>'`<p>
+  - Request Example<p>
+  `GET 192.168.5.132/mediashare/c31a2e99-987d-4f65-9559-22e22ff603da`<p>
+  - Response Example<p>
+  ```
+  [
+    "a1e6b4620a0403f724069d968d94712a0cfa7c66915b5548e98b367c760a094d",
+    "a1e6b4620a0403f724069d968d94712a0cfa7c66915b5548e98b367c760a094d",
+    "8dd41813da83ba369bd6686277eda17850180874433b06eda4b84c6768172064",
+    "d42985ee286bdf1cff1c8ab144367a7d73260149e1b1b430f49a9487b47dd7ee",
+    "d74e0ffbab73c76f64e78049b35ea7b03dbe485e7848e9fee68e373aab2e1c40",
+    ...
+  ```
