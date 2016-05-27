@@ -2,7 +2,7 @@
 
 ***
 
-+ **Get all media share informations**<p>
++ **Get informations of all media share**<p>
   - Format<p>
   `GET /mediashare`<p>
   `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
@@ -95,3 +95,87 @@
   } 
   ```   
   
++ **Get uuid & internal id of all media share**<p>
+  - Format<p>
+  `GET /mediashare?format=key`<p>
+  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
+  - Request Example<p>
+  `GET 192.168.5.132/mediashare?format=key`<p>
+  - Response Example<p>
+  ```
+  [
+    {
+      "uuid": "c80cacf9-449b-42c8-8d7a-13b408266e3f",
+      "latest": "57442e44e729a8930183e4b1"
+    },
+    {
+      "uuid": "992b4115-b0cc-4216-a5c0-56b0740c6459",
+      "latest": "57442e5ce729a8930183e4b3"
+    },
+    ...
+  ```    
+
++ **Get all media share after given utc time**<p>
+  - Format<p>
+  `GET /mediashare?format=key`<p>
+  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
+  - Request Example<p>
+  `GET 192.168.5.132/mediashare?format=key&after=1464341445000`<p>
+  - Response Example<p>
+  ```
+  [
+    {
+      "uuid": "c80cacf9-449b-42c8-8d7a-13b408266e3f",
+      "latest": {
+        "_id": "57442e44e729a8930183e4b1",
+        "docversion": "1.0",
+        "creator": "c31a2e99-987d-4f65-9559-22e22ff603da",
+        "sticky": false,
+        "archived": false,
+        "mtime": 1464086084272,
+        "contents": [
+          {
+            "type": "media",
+            "digest": "aaaaa",
+            "ctime": 1464086084272,
+            "creator": "c31a2e99-987d-4f65-9559-22e22ff603da"
+          },
+          {
+            "type": "media",
+            "digest": "bbbbba",
+            "ctime": 1464086084272,
+            "creator": "c31a2e99-987d-4f65-9559-22e22ff603da"
+          }
+        ],
+        "tags": [],
+        "viewers": [
+          "b",
+          "c"
+        ],
+        "maintainers": [
+          "c31a2e99-987d-4f65-9559-22e22ff603da"
+        ]
+      }
+    },
+    ...
+  ```
+
++ **Get uuid & internal id of all media share after given utc time**<p>
+  - Format<p>
+  `GET /mediashare?format=key&after=<utc time>`<p>
+  `PS: headers section has to include 'Authorization=JWT <token number>'`<p>
+  - Request Example<p>
+  `GET 192.168.5.132/mediashare?format=key&after=1464341445000`<p>
+  - Response Example<p>
+  ```
+  [
+    {
+      "uuid": "c80cacf9-449b-42c8-8d7a-13b408266e3f",
+      "latest": "57442e44e729a8930183e4b1"
+    },
+    {
+      "uuid": "992b4115-b0cc-4216-a5c0-56b0740c6459",
+      "latest": "57442e5ce729a8930183e4b3"
+    },
+    ...
+  ```
