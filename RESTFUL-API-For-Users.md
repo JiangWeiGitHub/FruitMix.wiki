@@ -64,7 +64,7 @@
   - Request Example<p>
   `DELETE 192.168.5.132/users`<p>
 
-+ **Rename one user**<p>
++ **Rename a user**<p>
   - Format<p>
   `PATCH /users`<p>
   `PS:`<p>
