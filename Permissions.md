@@ -15,15 +15,21 @@
 
 each folder or files has or has not three lists:
 
-* owner list (named as `owner`, for historical reason)
+* owner (named as `owner`, only one owner is allowed in current version, may be changed to list in future)
 * write list (named as `writelist`)
 * read list (named as `readlist`)
 
-all three lists can be empty or null, ie `[]` or `null`.
+```
+owner: null, or exactly one user (uuid)
+writelist: null or [], with zero or more user uuid as elements
+readlist: null or [], with zero or more user uuid as elements
+```
 
-If it's `null`, it means such permission is inherited from nearest ancestor who has an explicit permission definition.
+# Files or Folders in Drive
 
-If it's `[]`, it means negation, i.e., the given user does NOT have such permission.
+
+
+
 
 
 
