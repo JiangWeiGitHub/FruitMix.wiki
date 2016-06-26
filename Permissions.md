@@ -63,6 +63,14 @@ For Implicit RW Permission:
 2. Then an implicit folder/file must have at least one ancestor with explicit rw permission.
 3. Walk-up the path towards root, until an explicit node found, and it must be a folder. Using this rw permission to check.
 
+## W, R, `[]` and `null`
+
+`[]` is considered as negation, explicit. `null` is considered as implicit, or inherits.
+
+write permission is defined as the user in the union set of writelist and drive owner.
+
+read permission is defined as the user in the union set of readlist, writelist, and drive owner.
+
 ## Operation
 
 1. create a new folder in given folder => has W perm for given folder
@@ -73,6 +81,11 @@ For Implicit RW Permission:
 4. rename a given folder or file => has the W permission for the given folder or file
 
 5. read a folder or file => has the read permission for the given folder or file 
+
+## For Library File
+
+All library files should have implicit permission. Its permission should be considered as the library root folder's permission, { owner: library owner, writelist: [], readlist, [] }
+
 
 
 
