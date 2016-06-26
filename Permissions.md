@@ -3,8 +3,8 @@
 ```
 /data/fruitmix                        <- special folder
               /drive                  <- special folder
-                    /[owner's UUID]   <- drive root
-                    /[owner's UUID]
+                    /[drive's UUID]   <- drive root
+                    /[drive's UUID]
                     ...
               /library                <- special folder
                     /[library's UUID] <- library root
@@ -13,52 +13,69 @@
 
 # Permissions
 
-each folder or files has or has not three lists:
+Each folder or file has three lists, stored as extended attribute in current version, they are
 
-* owner (named as `owner`, only one owner is allowed in current version, may be changed to list in future)
-* write list (named as `writelist`)
-* read list (named as `readlist`)
+* owner: exactly one user in current version, if found null or undefined, assign drive or library owner to it.
+* writelist: null or [], with zero or more user uuid as elements
+* readlist: null or [], with zero or more user uuid as elements
 
-```
-owner: null, or exactly one user (uuid)
-writelist: null or [], with zero or more user uuid as elements
-readlist: null or [], with zero or more user uuid as elements
-```
+## Drive owner and Library owner
 
-# Files or Folders in Drive
+In current design, each drive or library has exactly one owner.
 
-A folder in drive is either `root folder` or `non-foot folder`.
+## Drive defaults
 
-For `root folder`, the owner is the `drive owner` and cannot be change.
+If drive's readlist is undefined (no xattr at all) or null, it should be changed to `[]`
 
-For `non-root folder or files, (nrff for short)`, the owner may be different, depending on how the files are created, copied, or moved.
+If drive's writelist is undefined (no xattr at all) or null, it should be changed to `[]`
 
-In current version, there is no user logic to change owner, so keep this definition to future. If a new file is created, the creator or operator will be the owner.
+If drive's owner is undefined, null, or more than one user, it should be changed to `[owner's uuid]`
 
-Any `nrff` must belong to one and only one drive. The only user can change the `writelist` or `readlist`, is the `drive owner`, not the file/folder owner (?) or it's nearest ancestor with an explicit owner.
+These should be done in program initialization stage. (Probably in files module)
 
-## Explict and Implicit WR Permission
+## If User is Drive Owner
 
-If a file or folder has `readlist !== null || writelist !== null`, this file/folder has `Explict RW Rermission`. Otherwise (`readlist === null && writelist === null`), it has `Implicit RW Permission`.
+If the user is drive owner, he/she has full permission to all files and folders in this drive, except change file/folder's owner (undefined now, may be defined in future). 
 
-~~~~~~~~
+Modification to root folder is limited. 
 
-Operation:
+1. add user to or remove user out of readlist/writelist is permitted, set readlist/writelist to null is forbidden.
+2. owner field is not modifiable, in current version.
+3. no rename, delete allowed.
 
-1. create a new folder in given folder => has the write permission for given folder
-2. upload (create) a new file into given folder => has the write permission for given folder
-3. rename a target folder or file => has the write permission for the given folder or file
-4. read a folder or file => has the read permission for the given folder or file 
+## File or Folder Owner
 
-~~~~~~~~
+All files or folders always have owner. If a file/folder is found without owner (and probably no xattr at all), the owner should be assigned to drive owner.
 
-If the target has explict permission, rw permission can be directly calculated.
+When a file is created by a user, whether drive owner or not, the owner is assigned to this user.
 
-If the target has implicit permission:
+When user operating on files in his/her drive, the owner does mean the *ownership*, that is, he/she can do anything to the files/folders.
 
-1. All drive root is explict, if not, it defaults to `writelist: [], readlist: []`
+When user operating on files in other users drive, the owner may best be explained as 'creator'. There won't be any permission logic resolved with this *creatorship*, this will simplify the permission system design.
+
+## Explicit and Implicit RW Permission
+
+If a file or folder has `readlist !== null || writelist !== null`, this file/folder has `Explict RW Permission`. Otherwise, `readlist === null && writelist === null`, it has `Implicit RW Permission`.
+
+For Implicit RW Permission:
+
+1. Drive Root is always Explicit, as explained above.
 2. Then an implicit folder/file must have at least one ancestor with explicit rw permission.
 3. Walk-up the path towards root, until an explicit node found, and it must be a folder. Using this rw permission to check.
+
+## Operation
+
+1. create a new folder in given folder => has W perm for given folder
+2. upload a new file into given folder => has W perm for given folder
+
+3. update a file overwriting a given file => has W perm for given file
+
+4. rename a given folder or file => has the W permission for the given folder or file
+
+5. read a folder or file => has the read permission for the given folder or file 
+
+
+
 
 
 
