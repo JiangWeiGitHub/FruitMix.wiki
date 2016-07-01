@@ -27,3 +27,39 @@ writelist: must be userlist
 * If a file/folder has implicit permission, the permission should be { r: null, w: null }
 * If a file/folder has explicit permission, the permission should be { r: [ 0 to n uuids ], w: [0 to n uuids] }
 
+---
+
+since most drive file is has implicit permission, the proto for drive tree should be 
+```
+{
+  owner: [driveowner],
+  writelist: null,
+  realist: null,
+}
+```
+
+---
+
+For library
+
+* root folder must be named with uuid, otherwise it is not considered to be a library folder
+* root folder must have one owner, otherwise it is not considered to be a library folder
+
+library is flat
+all library file has no special permission.
+
+Then library proto looked like
+```
+  owner: [librayOwner],
+  writelist: null,
+  readlist: null
+```
+
+All library files has no owner, writelist, readlist field.
+
+and for library root, the permission is
+```
+  owner: [libraryOwner],
+  writelist: [] // must be so, read only
+  readlist: [] // can be shared, but not be null
+```
