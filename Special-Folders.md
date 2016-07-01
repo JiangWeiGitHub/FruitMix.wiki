@@ -37,7 +37,15 @@ since most drive file is has implicit permission, the proto for drive tree shoul
   realist: null,
 }
 ```
+---
 
+Drive Root Permission
+```
+{
+  owner: [],
+  writelist: [0-n],
+  readlist: [0-n]
+}
 ---
 
 For library
