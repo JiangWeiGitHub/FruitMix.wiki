@@ -1,0 +1,29 @@
+Version 1
+
+# Drive Folder Xattr
+
+User list: 
+
+1. must be null or array
+2. if array, must contains valid UUIDs
+
+owner:must be single item array, container owner's UUID
+
+readlist: must be userlist
+writelist: must be userlist
+
+* driver folder must have xattr, otherwise it is not considered as a drive folder
+* it must have owner, otherwise it is not considered as a drive folder
+* it must has explicit permission, otherwise the permission is overwritten with { r:[], w:[] }
+
+----
+
+* If a file in a drive does not have an owner, it is considered to be [driveOwner].
+* If a file/folder in a drive does not have a readlist, it is considered to be null.
+* If a file/folder in a drive does not have a writelist, it is considered to be null.
+
+---
+
+* If a file/folder has implicit permission, the permission should be { r: null, w: null }
+* If a file/folder has explicit permission, the permission should be { r: [ 0 to n uuids ], w: [0 to n uuids] }
+
