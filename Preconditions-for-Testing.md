@@ -133,12 +133,12 @@
       }
     ```
 
-  + Default Drivers:
-
+  + Default Drivers: 
  ```
-   // one owner & empty writelist & empty readlist
+*********************************************************************
+
    {
-     label: 'NO. 1',
+     label: 'one owner & empty writelist & empty readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
@@ -148,57 +148,10 @@
      cache: true
    }
    
-   // multi-owner & empty writelist & empty readlist
-   {
-     label: 'NO. 2',
-     fixedOwner: false,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID, bobUUID, charlieUUID, davidUUID],
-     writelist: [],
-     readlist: [],
-     cache: true
-   }
+*********************************************************************
    
-   // one owner & one normal user in writelist & empty readlist
    {
-     label: 'NO. 3',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ charlieUUID ],
-     readlist: [],
-     cache: true
-   } 
-   
-   // one owner & empty writelist & one normal user in readlist
-   {
-     label: 'NO. 4',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [],
-     readlist: [ charlieUUID ],
-     cache: true
-   }   
-   
-   // one owner & one normal user in writelist & one normal user in readlist
-   {
-     label: 'NO. 5',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ charlieUUID ],
-     readlist: [ davidUUID ],
-     cache: true
-   }   
-   
-   // one owner & one admin in writelist & empty readlist
-   {
-     label: 'NO. 6',
+     label: 'one owner & one admin in writelist & empty readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
@@ -206,11 +159,56 @@
      writelist: [ bobUUID ],
      readlist: [],
      cache: true
-   }   
+   }
    
-   // one owner & empty writelist & one admin in readlist
    {
-     label: 'NO. 7',
+     label: 'one owner & two admins in writelist & empty readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one admin one normal user in writelist & empty readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, charlieUUID ],
+     readlist: [],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & empty readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & empty readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [],
+     cache: true
+   }
+   
+*********************************************************************
+
+   {
+     label: 'one owner & empty writelist & one admin in readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
@@ -218,71 +216,10 @@
      writelist: [],
      readlist: [ bobUUID ],
      cache: true
-   }     
-   
-   // one owner & one admin in writelist & one admin in readlist
-   {
-     label: 'NO. 8',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ bobUUID ],
-     readlist: [ frankUUID ],
-     cache: true
-   }       
-   
-   // one owner & two normal user in writelist & empty readlist
-   {
-     label: 'NO. 9',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ charlieUUID, davidUUID ],
-     readlist: [],
-     cache: true
-   } 
-   
-   // one owner & empty writelist & two normal user in readlist
-   {
-     label: 'NO. 10',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [],
-     readlist: [ charlieUUID, davidUUID ],
-     cache: true
-   }   
-   
-   // one owner & two normal user in writelist & two normal user in readlist
-   {
-     label: 'NO. 11',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ charlieUUID, davidUUID ],
-     readlist: [ janeUUID, kateUUID ],
-     cache: true
-   }   
+   }
 
-   // one owner & two admin in writelist & empty readlist
    {
-     label: 'NO. 12',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ bobUUID, frankUUID ],
-     readlist: [],
-     cache: true
-   }   
-   
-   // one owner & empty writelist & two admin in readlist
-   {
-     label: 'NO. 13',
+     label: 'one owner & empty writelist & two admins in readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
@@ -290,11 +227,113 @@
      writelist: [],
      readlist: [ bobUUID, frankUUID ],
      cache: true
-   }     
-   
-   // one owner & two admin in writelist & two admin in readlist
+   }
+
    {
-     label: 'NO. 14',
+     label: 'one owner & empty writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & empty writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & empty writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ frankUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two admins in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [ henryUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one admin one normal user in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, charlieUUID ],
+     readlist: [ frankUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ frankUUID, henryUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two admins in writelist & two admins in readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
@@ -302,41 +341,504 @@
      writelist: [ bobUUID, frankUUID ],
      readlist: [ henryUUID, ianUUID ],
      cache: true
-   }    
+   }
    
-   // one owner & one normal user one admin in writelist & empty readlist
    {
-     label: 'NO. 15',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [ charlieUUID, frankUUID ],
-     readlist: [],
-     cache: true
-   }   
-
-   // one owner & empty writelist & one normal user one admin in readlist
-   {
-     label: 'NO. 16',
-     fixedOwner: true,
-     URI: 'fruitmix',
-     uuid: aliceHome,
-     owner: [ aliceUUID ],
-     writelist: [],
-     readlist: [ charlieUUID, frankUUID ],
-     cache: true
-   }   
-   
-   // one owner & one normal user one admin in writelist & one normal user one admin in readlist
-   {
-     label: 'NO. 17',
+     label: 'one owner & one admin one normal user in writelist & two admins in readlist',
      fixedOwner: true,
      URI: 'fruitmix',
      uuid: aliceHome,
      owner: [ aliceUUID ],
      writelist: [ bobUUID, charlieUUID ],
+     readlist: [ frankUUID, henryUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
      readlist: [ frankUUID, davidUUID ],
      cache: true
-   } 
-```
+   }
+   
+   {
+     label: 'one owner & two admins in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [ henryUUID, kateUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one admin one normal user in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, charlieUUID ],
+     readlist: [ frankUUID, kateUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [ bobUUID, janeUUID ],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two admins in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [ kateUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one admin one normal user in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, charlieUUID ],
+     readlist: [ kateUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [ janeUUID ],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ davidUUID, janeUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two admins in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [ kateUUID, janeUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one admin one normal user in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, charlieUUID ],
+     readlist: [ kateUUID, janeUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & one normal user in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID ],
+     readlist: [ davidUUID, kateUUID ],
+     cache: true
+   }
+   
+   {
+     label: 'one owner & two normal users in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ charlieUUID, davidUUID ],
+     readlist: [ janeUUID, kateUUID ],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ henryUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID ],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & two admins in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID, henryUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two admins in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ henryUUID, ianUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two admins in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID, henryUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two admins in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID. frankUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two admins in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, frankUUID ],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one admin and one normal user in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID, davidUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin and one normal user in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ henryUUID, davidUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin and one normal user in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ frankUUID, janeUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin and one normal user in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID. janeUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one admin and one normal user in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ bobUUID, kateUUID ],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & one normal user in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ davidUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one normal user in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ davidUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one normal user in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ janeUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one normal user in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ janeUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & one normal user in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ kateUUID ],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: 'one owner & two normal users in writelist & one admin in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ davidUUID, janeUUID ],
+     readlist: [ bobUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two normal users in writelist & two admins in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ davidUUID, janeUUID ],
+     readlist: [ bobUUID, frankUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two normal users in writelist & one admin and one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ janeUUID, kateUUID ],
+     readlist: [ bobUUID, davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two normal users in writelist & one normal user in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ janeUUID, kateUUID ],
+     readlist: [ davidUUID ],
+     cache: true
+   }
+
+   {
+     label: 'one owner & two normal users in writelist & two normal users in readlist',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [ kateUUID, charlieUUID ],
+     readlist: [ janeUUID, davidUUID],
+     cache: true
+   }
+
+*********************************************************************
+
+
+
+
+*********************************************************************
+
+
+
+*********************************************************************
