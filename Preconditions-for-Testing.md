@@ -1,3 +1,4 @@
+
 # Preconditions for Testing
 
 ### Defautl Parameters
@@ -135,6 +136,32 @@
 
   + Default Drivers: 
  ```
+*********************************************************************
+
+   {
+     label: '',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [],
+     readlist: [],
+     cache: true
+   }
+
+*********************************************************************
+
+   {
+     label: '$#$^T$%',
+     fixedOwner: true,
+     URI: 'fruitmix',
+     uuid: aliceHome,
+     owner: [ aliceUUID ],
+     writelist: [],
+     readlist: [],
+     cache: true
+   }
+
 *********************************************************************
 
    {
