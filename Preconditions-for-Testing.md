@@ -135,7 +135,7 @@
     ```
 
   + Default Drivers: 
- ```
+    ```
 *********************************************************************
 
    {
@@ -858,14 +858,19 @@
      readlist: [ janeUUID, davidUUID],
      cache: true
    }
-
-*********************************************************************
-
-
-
-
-*********************************************************************
-
-
-
-*********************************************************************
+    ```
+    ```
+        // curl
+        curl http://localhost:3721/init
+        
+        curl http://localhost:3721/login        
+        
+        curl -u 5da92303-33a1-4f79-8d8f-a7b6becde6c3:123456 http://localhost:3721/token        
+        
+        curl -H "Authorization: JWT eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1dWlkIjoiNWRhOTIzMDMtMzNhMS00Zjc5LThkOGYtYTdiNmJlY2RlNmMzIn0.79bUgRf9-m0KYP42_BV06yjtxaxgqYIiNdiIJIXfRMM" http://localhost:3721/drives
+        
+        // sshfs
+        apt-get install sshfs
+        
+        sshfs -p 2222(port) wisnuc@localhost:/home/wisnuc sshfs/wisnuc -o allow_other
+    ```
